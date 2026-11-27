@@ -1,0 +1,17 @@
+name: AiChat
+version: '${version}'
+main: com.aichat.bukkit.AiChatPlugin
+api-version: '1.21'
+description: 服务器 AI 聊天：带前缀的聊天由 AI 回答并广播给全服玩家
+author: You
+
+commands:
+  aichat:
+    description: AI 聊天管理
+    usage: /aichat <reload|prefix|clear|status>
+    permission: aichat.admin
+
+permissions:
+  aichat.admin:
+    description: 管理 AI 聊天设置
+    default: op

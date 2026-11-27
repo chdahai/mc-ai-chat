@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 本地工具链与离线依赖（不入库）
+.tools/
+ai-chat-paper/libs/*.jar
+
+# 运行数据
+run/
+logs/
+*.tmp
+
+# 运行时上下文文件
+aichat-context.json
+ai-chat-paper/context.json

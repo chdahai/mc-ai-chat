@@ -1,0 +1,59 @@
+# 是否启用
+enabled: true
+
+# 模式: public = 发言与回答全员可见、全服共享上下文（B 可接着 A 的话题聊）
+#       private = 拦截发言、AI 回答仅提问者可见、每人独立上下文
+public-mode: true
+
+# OpenAI 兼容接口地址
+api-url: "https://api.deepseek.com/chat/completions"
+# API Key（只保存在服务器本地）
+api-key: ""
+# 模型名
+model: "deepseek-chat"
+
+# 触发关键词，例如填 "ai " 后，玩家输入 "ai 你好" 就会问 AI
+prefix: "ai "
+
+# 系统人设
+system-prompt: "你是一个 Minecraft 服务器助手，回答简洁、口语化，使用中文，回答会被广播给全服玩家。"
+
+# 每个玩家保留的上下文消息条数
+max-history: 10
+# 单次回复最大 token
+max-tokens: 512
+# 采样温度
+temperature: 0.7
+# 请求超时（秒）
+timeout-seconds: 60
+# 是否给提问者显示“正在思考”
+show-thinking: true
+
+# 流式输出：提问者可在动作栏实时看到生成内容，结束后再正式广播
+stream: false
+
+# 单次提问最大字数（0 = 不限制）
+max-input-chars: 200
+# 回答最大字数，超出截断（0 = 不限制）
+max-output-chars: 800
+# 是否过滤回答里的颜色符/控制字符
+filter-format-codes: true
+
+# 同一玩家两次提问的最小间隔秒数（0 = 不限制）
+player-cooldown-seconds: 5
+# 同一玩家每日提问上限（0 = 不限制）
+player-daily-limit: 100
+# 全局同时进行的最大请求数（0 = 不限制）
+global-concurrency: 4
+
+# 是否把上下文持久化到 plugins/AiChat/context.json
+persist-context: true
+# 上下文过期时间（分钟，0 = 不过期）
+context-ttl-minutes: 1440
+
+# 主动回答：普通聊天中 AI 是否偶尔插话
+proactive: false
+# 主动回答概率，0~1（例如 0.05 表示每条普通聊天有 5% 概率触发）
+proactive-chance: 0.05
+# 主动回答冷却秒数，冷却期内不会再次插话
+proactive-cooldown-seconds: 120

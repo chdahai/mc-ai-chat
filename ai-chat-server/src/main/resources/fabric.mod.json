@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "aichat_server",
+  "version": "${version}",
+  "name": "AI Chat Server",
+  "description": "服务器端 AI 聊天：带前缀的聊天消息由 AI 回答，并广播给全服玩家。",
+  "authors": [
+    "You"
+  ],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.aichat.server.AiChatServerMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

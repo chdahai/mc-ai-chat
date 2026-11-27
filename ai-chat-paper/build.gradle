@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.aichat'
+version = '1.0.0'
+
+base {
+    archivesName = 'ai-chat-bukkit'
+}
+
+// 直接使用本地下载的 Spigot API / Gson，避免构建时依赖境外仓库
+// 首次构建前请运行 scripts/fetch-deps.ps1 下载这两个 jar
+dependencies {
+    compileOnly files('libs/spigot-api.jar')
+    compileOnly files('libs/gson.jar')
+}
+
+tasks.register('checkDeps') {
+    doLast {
+        ['spigot-api.jar', 'gson.jar'].each { name ->
+            if (!file("libs/${name}").exists()) {
+                throw new GradleException("缺少 libs/${name}，请先运行 scripts/fetch-deps.ps1")
+            }
+        }
+    }
+}
+
+compileJava.dependsOn checkDeps
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('plugin.yml') {
+        expand 'version': project.version
+    }
+}

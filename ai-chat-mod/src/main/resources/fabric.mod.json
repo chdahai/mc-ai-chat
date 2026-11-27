@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "aichat",
+  "version": "${version}",
+  "name": "AI Chat",
+  "description": "在游戏聊天框里直接和 AI 对话（纯客户端模组）。",
+  "authors": [
+    "You"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.aichat.AiChatMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
