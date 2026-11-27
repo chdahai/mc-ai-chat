@@ -41,7 +41,6 @@
 | `maxOutputChars` | int | `800` | 回答最大字数，超出截断（0 = 不限制） |
 | `filterFormatCodes` | boolean | `true` | 过滤回答中的 `§` 颜色符与控制字符 |
 | `playerCooldownSeconds` | int | `5` | 同一玩家两次提问的最小间隔秒数（0 = 不限制） |
-| `playerDailyLimit` | int | `100` | 同一玩家每日提问上限（0 = 不限制） |
 | `globalConcurrency` | int | `4` | 全局同时进行的最大请求数（0 = 不限制） |
 | `persistContext` | boolean | `true` | 是否把上下文持久化到 `config/aichat-context.json` |
 | `contextTtlMinutes` | int | `1440` | 上下文过期时间（分钟，0 = 不过期） |
@@ -78,7 +77,6 @@ DeepSeek：
   "maxOutputChars": 800,
   "filterFormatCodes": true,
   "playerCooldownSeconds": 5,
-  "playerDailyLimit": 100,
   "globalConcurrency": 4,
   "persistContext": true,
   "contextTtlMinutes": 1440,
@@ -201,9 +199,8 @@ OpenAI：
 - **输出上限** `maxOutputChars`：回答超出部分截断并加省略号，写入上下文的内容同样截断。
 - **格式符过滤** `filterFormatCodes`：移除 `§` 颜色符和控制字符，防止 AI 输出被用于伪造系统消息。
 - **玩家冷却** `playerCooldownSeconds`：同一玩家两次提问的最小间隔，超限只提示、不发请求。
-- **每日上限** `playerDailyLimit`：按自然日统计，跨日自动清零。
 - **全局并发** `globalConcurrency`：同时进行的请求达到上限时直接提示「AI 正忙」，主动回答也会跳过。
-- 主动回答不受玩家冷却/日限影响，但受全局并发限制。
+- 主动回答不受玩家冷却影响，但受全局并发限制。
 
 ### 上下文持久化
 

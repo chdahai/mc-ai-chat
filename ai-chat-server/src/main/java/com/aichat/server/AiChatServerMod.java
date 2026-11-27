@@ -117,7 +117,6 @@ public class AiChatServerMod implements ModInitializer {
                                     "[AI Chat] 输入≤" + config.maxInputChars + "字, 输出≤" + config.maxOutputChars
                                             + "字, 过滤格式符=" + config.filterFormatCodes
                                             + ", 冷却=" + config.playerCooldownSeconds + "s"
-                                            + ", 日限=" + config.playerDailyLimit
                                             + ", 并发=" + config.globalConcurrency
                                             + ", 持久化=" + config.persistContext
                                             + ", TTL=" + config.contextTtlMinutes + "分钟"), false);
@@ -226,7 +225,7 @@ public class AiChatServerMod implements ModInitializer {
                     .formatted(Formatting.YELLOW));
             return;
         }
-        String denied = SERVICE.tryAcquire(uuid, cfg.playerCooldownSeconds, cfg.playerDailyLimit);
+        String denied = SERVICE.tryAcquire(uuid, cfg.playerCooldownSeconds);
         if (denied != null) {
             sender.sendMessage(Text.literal("[AI Chat] " + denied).formatted(Formatting.YELLOW));
             return;

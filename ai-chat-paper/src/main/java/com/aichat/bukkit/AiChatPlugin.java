@@ -39,7 +39,6 @@ public class AiChatPlugin extends JavaPlugin implements TabExecutor {
     private int maxOutputChars;
     private boolean filterFormatCodes;
     private int playerCooldownSeconds;
-    private int playerDailyLimit;
     private int globalConcurrency;
     private boolean persistContext;
     private int contextTtlMinutes;
@@ -98,7 +97,6 @@ public class AiChatPlugin extends JavaPlugin implements TabExecutor {
         maxOutputChars = cfg.getInt("max-output-chars", 800);
         filterFormatCodes = cfg.getBoolean("filter-format-codes", true);
         playerCooldownSeconds = cfg.getInt("player-cooldown-seconds", 5);
-        playerDailyLimit = cfg.getInt("player-daily-limit", 100);
         globalConcurrency = cfg.getInt("global-concurrency", 4);
         persistContext = cfg.getBoolean("persist-context", true);
         contextTtlMinutes = cfg.getInt("context-ttl-minutes", 1440);
@@ -156,7 +154,7 @@ public class AiChatPlugin extends JavaPlugin implements TabExecutor {
             tell(player, "§e[AI Chat] AI 正忙（并发已满），请稍后再试");
             return;
         }
-        String denied = service.tryAcquire(uuid, playerCooldownSeconds, playerDailyLimit);
+        String denied = service.tryAcquire(uuid, playerCooldownSeconds);
         if (denied != null) {
             tell(player, "§e[AI Chat] " + denied);
             return;
@@ -313,7 +311,6 @@ public class AiChatPlugin extends JavaPlugin implements TabExecutor {
             case "limits" -> sender.sendMessage("§b[AI Chat] §f输入≤" + maxInputChars + "字, 输出≤"
                     + maxOutputChars + "字, 过滤格式符=" + filterFormatCodes
                     + ", 冷却=" + playerCooldownSeconds + "s"
-                    + ", 日限=" + playerDailyLimit
                     + ", 并发=" + globalConcurrency
                     + ", 持久化=" + persistContext
                     + ", TTL=" + contextTtlMinutes + "分钟");

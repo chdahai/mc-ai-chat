@@ -16,7 +16,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.Duration;
-import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -77,8 +76,6 @@ public class AiChatService {
 
     private static final class PlayerState {
         long lastAsk;
-        long day = Long.MIN_VALUE;
-        int count;
     }
 
     public void init(Path path, boolean persistEnabled, int contextTtlMinutes) {
@@ -112,18 +109,10 @@ public class AiChatService {
     }
 
     /** 玩家级限流：返回 null 表示放行，否则返回提示文本 */
-    public String tryAcquire(UUID player, int cooldownSeconds, int dailyLimit) {
+    public String tryAcquire(UUID player, int cooldownSeconds) {
         PlayerState state = playerStates.computeIfAbsent(player, k -> new PlayerState());
         synchronized (state) {
             long now = System.currentTimeMillis();
-            long today = LocalDate.now().toEpochDay();
-            if (state.day != today) {
-                state.day = today;
-                state.count = 0;
-            }
-            if (dailyLimit > 0 && state.count >= dailyLimit) {
-                return "今日 AI 提问次数已达上限（" + dailyLimit + " 次）";
-            }
             if (cooldownSeconds > 0 && state.lastAsk > 0) {
                 long wait = cooldownSeconds * 1000L - (now - state.lastAsk);
                 if (wait > 0) {
@@ -131,7 +120,6 @@ public class AiChatService {
                 }
             }
             state.lastAsk = now;
-            state.count++;
             return null;
         }
     }

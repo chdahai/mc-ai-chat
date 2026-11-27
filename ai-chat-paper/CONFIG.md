@@ -41,7 +41,6 @@
 | `max-output-chars` | int | `800` | 回答最大字数，超出截断（0 = 不限制） |
 | `filter-format-codes` | boolean | `true` | 过滤回答中的 `§` 颜色符与控制字符 |
 | `player-cooldown-seconds` | int | `5` | 同一玩家两次提问的最小间隔秒数（0 = 不限制） |
-| `player-daily-limit` | int | `100` | 同一玩家每日提问上限（0 = 不限制） |
 | `global-concurrency` | int | `4` | 全局同时进行的最大请求数（0 = 不限制） |
 | `persist-context` | boolean | `true` | 上下文持久化到 `plugins/AiChat/context.json` |
 | `context-ttl-minutes` | int | `1440` | 上下文过期时间（分钟，0 = 不过期） |
@@ -82,7 +81,6 @@ max-output-chars: 800
 filter-format-codes: true
 
 player-cooldown-seconds: 5
-player-daily-limit: 100
 global-concurrency: 4
 
 persist-context: true
@@ -205,7 +203,6 @@ model: "qwen2.5:7b"
 - **输出上限** `max-output-chars`：超出截断并加省略号，写入上下文的内容同样截断。
 - **格式符过滤** `filter-format-codes`：移除 `§` 颜色符和控制字符，防止伪造系统消息。
 - **玩家冷却** `player-cooldown-seconds`：同一玩家提问最小间隔。
-- **每日上限** `player-daily-limit`：按自然日统计，跨日清零。
 - **全局并发** `global-concurrency`：并发已满时提示「AI 正忙」，主动回答也会跳过。
 
 ### 上下文持久化

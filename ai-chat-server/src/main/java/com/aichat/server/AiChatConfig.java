@@ -36,8 +36,6 @@ public class AiChatConfig {
     public boolean filterFormatCodes = true;
     /** 同一玩家两次提问的最小间隔秒数（0 = 不限制） */
     public int playerCooldownSeconds = 5;
-    /** 同一玩家每日提问上限（0 = 不限制） */
-    public int playerDailyLimit = 100;
     /** 全局同时进行的最大请求数（0 = 不限制） */
     public int globalConcurrency = 4;
     /** 是否把上下文持久化到磁盘 */

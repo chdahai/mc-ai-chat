@@ -41,8 +41,6 @@ filter-format-codes: true
 
 # 同一玩家两次提问的最小间隔秒数（0 = 不限制）
 player-cooldown-seconds: 5
-# 同一玩家每日提问上限（0 = 不限制）
-player-daily-limit: 100
 # 全局同时进行的最大请求数（0 = 不限制）
 global-concurrency: 4
 
